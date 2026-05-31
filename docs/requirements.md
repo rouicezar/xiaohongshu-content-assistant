@@ -125,6 +125,8 @@ Profile collection must be a step-by-step multi-turn process:
 - Never present the full profile survey in one message.
 - Never generate titles, video description copy, tags, or quality scores before profile data is complete enough to pass the gate.
 
+The profile gate must be duplicated in all generation-adjacent instruction files so agents that only read partial Skill files still cannot generate without complete profile data.
+
 Title and video description preferences must be collected through examples or choices, not by asking the user to describe abstract preferences.
 
 If persona completeness is below 80, the Skill must not generate final content. It must continue persona collection.

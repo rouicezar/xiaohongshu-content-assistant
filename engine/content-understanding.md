@@ -1,5 +1,15 @@
 # Content Understanding Engine
 
+## Mandatory Profile Gate
+
+Before generating titles, recommended titles, video description copy, tags, quality scores, or final output, check whether `creator_profile.collection_state.status` is `complete`.
+
+If there is no readable `creator_profile`, or if the profile is incomplete, stop after content understanding and ask only the next numeric profile question from `surveys/preference-survey.md`.
+
+Content confidence above 80 only allows moving to profile collection. It does not allow generation without a complete profile.
+
+Never say "confidence is above 80, start generating" unless the creator profile is also complete.
+
 ## Purpose
 
 Analyze the user's content before any generation. The Skill must understand what the content is about, why it matters, and what the user can gain from it.

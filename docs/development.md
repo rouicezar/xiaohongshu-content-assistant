@@ -61,6 +61,7 @@ Manual scenario tests:
 - First-use persona collection should stop generation until completeness reaches 80.
 - Persona collection should ask one numeric-choice question per turn and save each answer before continuing.
 - Missing persona data should block all generation output.
+- Mandatory profile gate should be duplicated in files commonly read by partial Skill loaders.
 - Video description copy should default to 50 Chinese characters or fewer and must not become a long post body.
 - Failed score should revise once, then ask for more information if still below threshold.
 

@@ -1,5 +1,13 @@
 # Tag Rules
 
+## Mandatory Profile Gate
+
+Do not generate tags if `creator_profile.collection_state.status` is not `complete`.
+
+If no readable creator profile exists, ask the next numeric profile question from `surveys/preference-survey.md` instead of generating tags.
+
+Content confidence above 80 is not enough to generate tags.
+
 ## Structure
 
 Use a four-layer tag system:

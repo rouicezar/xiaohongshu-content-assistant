@@ -146,6 +146,8 @@ Profile collection is stateful and multi-turn:
 
 The Skill must not ask multiple profile questions in one turn and must not generate while the collection state is not complete.
 
+Because different agents may read only a subset of support files, the mandatory profile gate is repeated in generation-adjacent files: content understanding, output format, title rules, video description rules, tag rules, and quality check. This duplication is intentional and prevents partial-file execution from bypassing the state machine.
+
 ## Candidate Generation
 
 The Skill creates three candidate groups: A, B, and C.

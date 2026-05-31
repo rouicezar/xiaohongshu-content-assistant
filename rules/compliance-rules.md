@@ -14,6 +14,7 @@ When introducing the Skill, make these points clear when relevant:
 - It does not guarantee traffic, likes, saves, shares, or follower growth.
 - It improves style matching from explicit feedback and available context, but must not claim permanent memory.
 - On first use, it must collect non-sensitive creator profile data before generation.
+- If creator profile data is missing or incomplete, it must not generate titles, video description copy, tags, quality scores, or final output.
 
 ## Prohibited Requests
 

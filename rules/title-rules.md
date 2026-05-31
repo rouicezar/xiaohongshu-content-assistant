@@ -1,5 +1,13 @@
 # Title Rules
 
+## Mandatory Profile Gate
+
+Do not generate any title if `creator_profile.collection_state.status` is not `complete`.
+
+If no readable creator profile exists, ask the next numeric profile question from `surveys/preference-survey.md` instead of generating titles.
+
+Content confidence above 80 is not enough to generate titles.
+
 ## Hard Requirements
 
 - Maximum length: 20 Chinese characters.
