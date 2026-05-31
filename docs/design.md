@@ -48,6 +48,8 @@ The Skill executes in this order:
 
 The workflow is intentionally gate-based because the PRD prohibits direct generation, low-confidence guessing, and low-quality output.
 
+The Skill must be agent-agnostic. Any local AI assistant, agent, or runtime that executes the Skill must follow the same state machine. Model capability, memory, previous context, or a tool's default workflow must not bypass the content confidence gate, profile collection state, persona completeness gate, or quality gate.
+
 ## Intake
 
 The Skill accepts a user-provided text source:
@@ -135,6 +137,14 @@ Completeness is calculated as the average availability of required fields:
 - Growth goal: 15.
 
 If `completeness < 80`, generation stops and the Skill asks example-based preference questions. On first use, this collection step is mandatory and cannot be skipped through inferred memory.
+
+Profile collection is stateful and multi-turn:
+
+- `not_started`: explain why non-sensitive profile data is needed, then ask the first numeric question.
+- `collecting`: save the previous numeric answer, then ask exactly one next missing field.
+- `complete`: generation may continue if all other gates pass.
+
+The Skill must not ask multiple profile questions in one turn and must not generate while the collection state is not complete.
 
 ## Candidate Generation
 

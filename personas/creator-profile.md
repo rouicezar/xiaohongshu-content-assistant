@@ -12,10 +12,21 @@
 
 只有在用户明确说“按某某风格来”或“沿用之前的账号画像”时，才可以使用已有风格作为依据。
 
+画像采集必须是逐步过程：
+
+- 每次只问一个问题。
+- 每个问题使用数字选项。
+- 用户回答后保存该字段。
+- 再继续问下一个缺失字段。
+- 没有完整画像时禁止生成标题、视频描述文案、Tag 或质量评分。
+
 ## Schema
 
 ```yaml
 creator_profile:
+  collection_state:
+    status: not_started | collecting | complete
+    current_field: track | follower_stage | title_preference | video_description_preference | risk_preference | growth_goal | none
   track:
     value: string
     confidence: integer
@@ -106,6 +117,8 @@ creator_profile:
 如果 `completeness < 80`，不得生成最终结果，必须使用 `surveys/preference-survey.md` 继续采集。
 
 不得说“60% 已足够驱动生成”。
+
+如果 `collection_state.status != complete`，同样不得生成最终结果。
 
 ## 学习规则
 

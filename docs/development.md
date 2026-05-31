@@ -59,6 +59,8 @@ Manual scenario tests:
 - Low persona completeness should ask preference questions and stop generation.
 - Passing gates should generate title/video-description/tag output and score it.
 - First-use persona collection should stop generation until completeness reaches 80.
+- Persona collection should ask one numeric-choice question per turn and save each answer before continuing.
+- Missing persona data should block all generation output.
 - Video description copy should default to 50 Chinese characters or fewer and must not become a long post body.
 - Failed score should revise once, then ask for more information if still below threshold.
 

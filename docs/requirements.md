@@ -42,6 +42,8 @@ The Skill must produce, only after passing gate checks:
 
 The Skill must first understand the content before generating any output. Direct generation is prohibited.
 
+The Skill must be compatible with different local AI assistants and agent runtimes. Requirements are expressed as hard state-machine gates, not as tool-specific behavior. No agent may skip profile collection because it can infer style from memory or previous context.
+
 ## Content Understanding Requirements
 
 The Skill must identify:
@@ -114,6 +116,14 @@ Growth goals:
 - Follower growth.
 
 On first use, the Skill must explicitly ask to collect non-sensitive creator profile data before generation. It must not infer enough persona data from memory, previous writing, or external style references unless the user explicitly asks to use that source.
+
+Profile collection must be a step-by-step multi-turn process:
+
+- Ask only one profile question per turn.
+- Use numeric options such as 1, 2, and 3.
+- Store the user's answer before asking the next missing field.
+- Never present the full profile survey in one message.
+- Never generate titles, video description copy, tags, or quality scores before profile data is complete enough to pass the gate.
 
 Title and video description preferences must be collected through examples or choices, not by asking the user to describe abstract preferences.
 
