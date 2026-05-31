@@ -1,58 +1,48 @@
-# Body Rules
+# 视频描述文案规则
 
-## Positioning
+## 定位
 
-The body copy is Xiaohongshu content, not a public account article, academic paper, or news report.
+这里的“描述文案”是小红书发布视频前填写的一段描述文字，不是长篇图文正文，不是教程全文，也不是文章正文。
 
-## Requirements
+## 字数要求
 
-- Scene-based.
-- Easy to read.
-- Easy to save.
-- Short paragraphs.
-- Short sentences.
-- Clear reader benefit.
-- Natural creator voice.
+- 默认目标：不超过 50 个中文字符。
+- 平台上限：1000 字以内。
+- 除非用户明确要求长文案，否则不要超过 50 个中文字符。
+- 不要生成步骤清单、长段教程或完整文章。
 
-## Supported Styles
+## 内容要求
 
-Sharing:
+描述文案需要做到：
 
-- First-person experience.
-- Practical lesson.
-- Light personal perspective.
+- 说明视频核心看点。
+- 对应标题承诺。
+- 给用户一个观看或收藏理由。
+- 贴合创作者语气。
+- 不夸大、不保证结果。
 
-Tutorial:
+## 推荐结构
 
-- Steps, checks, or workflow.
-- Clear action path.
-- Avoid dense textbook tone.
+可以从以下结构中选择：
 
-Review:
+痛点 + 结果：
 
-- Use case, strengths, limits, and recommendation.
-- Avoid fake objectivity.
+- 工具越来越贵，我用这套组合把成本和上下文同步问题一起解决了。
 
-Opinion:
+看点 + 收益：
 
-- Clear viewpoint.
-- Reasoned but not stiff.
-- Avoid empty slogans.
+- 这条视频拆解多工具协同方法，适合想省钱又提效的 AI 开发者。
 
-## Avoid AI Markers
+场景 + 方法：
 
-Avoid obvious formulaic expressions, including:
+- 换工具总要重讲项目？这个方法可以让上下文顺畅接上。
 
-- First.
-- Second.
-- Finally.
-- In conclusion.
-- To summarize.
+## 禁止
 
-Use natural transitions instead.
+禁止：
 
-## Safety
-
-Do not invent facts, product capabilities, prices, metrics, or user outcomes.
-
-Do not make guaranteed growth claims.
+- 写成长篇正文。
+- 输出完整教程步骤。
+- 使用“首先、其次、最后、综上所述、总而言之”等明显 AI 连接词。
+- 编造产品能力、价格、数据或使用效果。
+- 承诺涨粉、爆款、必火、省钱比例等无法验证的结果。

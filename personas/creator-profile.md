@@ -1,8 +1,16 @@
-# Creator Profile
+# 创作者画像
 
-## Purpose
+## 目标
 
-The Skill must understand the creator before generating final content. The creator profile keeps generation aligned with account positioning and user style.
+生成前必须先理解创作者。创作者画像用于让标题、视频描述文案和标签贴合账号定位与表达风格。
+
+## 首次使用规则
+
+首次使用或当前对话中没有明确画像时，必须先采集画像。
+
+不得因为从记忆、历史文章或外部资料中推断出某种风格，就跳过采集。
+
+只有在用户明确说“按某某风格来”或“沿用之前的账号画像”时，才可以使用已有风格作为依据。
 
 ## Schema
 
@@ -26,12 +34,12 @@ creator_profile:
       audience: integer
     evidence:
       - string
-  body_preference:
+  video_description_preference:
     weights:
-      sharing: integer
-      tutorial: integer
-      review: integer
-      opinion: integer
+      result_benefit: integer
+      pain_point: integer
+      tutorial_hint: integer
+      personal_tone: integer
     evidence:
       - string
   risk_preference:
@@ -43,62 +51,64 @@ creator_profile:
   completeness: integer
 ```
 
-## Required Fields
+## 必填字段
 
-- Track.
-- Follower stage.
-- Title preference.
-- Body preference.
-- Risk preference.
-- Growth goal.
+- 账号赛道。
+- 粉丝阶段。
+- 标题偏好。
+- 视频描述文案偏好。
+- 风险偏好。
+- 增长目标。
 
-## Follower Stages
+## 粉丝阶段
 
-- 0-1000.
-- 1000-10000.
-- 10000-100000.
-- 100000+.
+- 0-1000。
+- 1000-10000。
+- 10000-100000。
+- 100000+。
 
-## Risk Preferences
+## 风险偏好
 
-Conservative:
+保守型：
 
-- Clear and accurate.
-- Low exaggeration.
-- Lower traffic ambition.
+- 清晰准确。
+- 少夸张。
+- 低风险。
 
-Balanced:
+平衡型：
 
-- Strong hooks with clear boundaries.
-- Good default for most creators.
+- 有钩子但保持边界。
+- 默认推荐。
 
-Traffic-oriented:
+流量型：
 
-- Stronger curiosity and contrast.
-- Still no false promises, clickbait, or irrelevant exaggeration.
+- 更强好奇心和反差。
+- 仍不得标题党、虚假承诺或无关夸张。
 
-## Growth Goals
+## 增长目标
 
-- Likes.
-- Saves.
-- Shares.
-- Follower growth.
+- 点赞。
+- 收藏。
+- 转发。
+- 涨粉。
 
-## Completeness Rule
+## 完整度规则
 
-Completeness is a 0-100 score:
+完整度为 0-100：
 
-- Track: 15.
-- Follower stage: 15.
-- Title preference: 20.
-- Body preference: 20.
-- Risk preference: 15.
-- Growth goal: 15.
+- 账号赛道：15。
+- 粉丝阶段：15。
+- 标题偏好：20。
+- 视频描述文案偏好：20。
+- 风险偏好：15。
+- 增长目标：15。
 
-If `completeness < 80`, do not generate final output. Ask example-based questions using `surveys/preference-survey.md`.
+如果 `completeness < 80`，不得生成最终结果，必须使用 `surveys/preference-survey.md` 继续采集。
 
-## Learning Rule
+不得说“60% 已足够驱动生成”。
 
-After the user chooses A, B, or C, update preference evidence and weights.
+## 学习规则
 
-Do not claim permanent memory. Say that the Skill can better match the user's creator style as more usable preference information becomes available during use.
+用户选择 A、B、C 后，更新偏好证据和权重。
+
+不得宣称永久记忆。只能说随着当前可用反馈增加，可以更贴近用户创作风格。

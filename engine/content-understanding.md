@@ -43,6 +43,8 @@ content_card:
 - Opinion content.
 - Resource recommendation.
 
+Map descriptive labels into these supported types. For example, "保姆级教程" should be classified as "Tutorial" rather than treated as a new content type.
+
 ## Field Guidance
 
 `core_value` should describe the main useful point of the content.

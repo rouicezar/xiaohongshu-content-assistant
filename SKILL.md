@@ -1,39 +1,40 @@
 ---
-name: Xiaohongshu Content Assistant
-description: Create Xiaohongshu titles, body copy, and tags through content understanding, creator persona matching, quality scoring, and feedback learning.
+name: 小红书内容助手
+description: 帮助小红书创作者基于内容理解、创作者画像和质量评分，生成标题、视频描述文案和标签。
 ---
 
-# Xiaohongshu Content Assistant
+# 小红书内容助手
 
-Use this Skill when the user wants help packaging content for Xiaohongshu posts, including titles, body copy, and tags.
+当用户需要为小红书视频发布前准备标题、描述文案和标签时，使用本 Skill。
 
-This Skill is not a generic title generator. It must first understand the content and the creator's style before generating output.
+本 Skill 不是普通标题生成器。必须先理解内容，再采集或确认创作者画像，最后才能生成结果。
 
-## SkillHub Disclosure
+## SkillHub 展示说明
 
-This Skill helps users package user-provided content for Xiaohongshu. It can generate title candidates, recommended titles, body copy, precise search tags, and broad traffic tags.
+本 Skill 帮助用户包装其自行提供的小红书内容，可生成标题候选、推荐标题、视频描述文案、精准搜索标签和泛流量标签。
 
-Limits and risks:
+限制与风险：
 
-- It does not create Xiaohongshu images or covers.
-- It does not publish content or automate Xiaohongshu platform actions.
-- It does not guarantee traffic, likes, saves, shares, follower growth, or viral results.
-- It must not request passwords, API keys, private keys, account credentials, or other secrets.
-- Generated content should be reviewed by the user before publishing.
-- The Skill may use available conversation context and explicit user feedback to improve the current creator profile, but it must not claim permanent memory.
-- If an external model or API is used by the runtime, the user or Skill provider is responsible for lawful authorization and compliance with that provider's terms.
+- 不生成小红书配图或封面。
+- 不自动发布内容。
+- 不进行刷量、模拟互动或平台自动化操作。
+- 不保证点赞、收藏、转发、涨粉、爆款或其他流量结果。
+- 不索取密码、API Key、私钥、账号凭证或其他敏感信息。
+- 生成内容需要用户自行审核后再发布。
+- 可以根据当前对话和用户明确反馈调整风格，但不得宣称永久记忆用户。
+- 如运行环境使用外部模型或 API，使用方或提供方需自行确保授权合法并遵守对应服务条款。
 
-Recommended wording when explaining learning behavior:
+推荐表述：
 
-> As you provide more feedback during use, I can better match your creator style.
+> 随着你在使用过程中持续反馈偏好，我会更了解你的创作风格。
 
-Do not say:
+禁止表述：
 
-> I permanently remember your style.
+> 我会永久记住你的风格。
 
-## Required Support Files
+## 必读支持文件
 
-Read these files before generating:
+生成前必须参考：
 
 - `engine/content-understanding.md`
 - `personas/creator-profile.md`
@@ -46,127 +47,146 @@ Read these files before generating:
 - `surveys/preference-survey.md`
 - `templates/generation-templates.md`
 
-## Supported Inputs
+## 支持输入
 
-The user may provide:
+用户可以提供：
 
-- Oral scripts.
-- Subtitle text.
-- Video copy.
-- Article content.
+- 口播稿。
+- 字幕文本。
+- 视频文案。
+- 文章内容。
 
-If the content is too short, ambiguous, missing context, or cannot support reliable analysis, ask clarifying questions before generation.
+如果内容过短、语义不清、缺少目标人群或缺少视频核心卖点，必须先追问，不得猜测。
 
-## Workflow
+## 核心流程
 
-Always follow this order.
+必须按以下顺序执行。
 
-### 1. Intake
+### 1. 内容接收
 
-Identify the user's provided content and any explicit creator context, such as track, follower stage, risk preference, growth goal, or previous preference.
+识别用户提供的原始内容，以及用户主动给出的账号定位、粉丝阶段、风险偏好、增长目标或历史偏好。
 
-Do not invent missing account positioning, target audience, product names, or user goals.
+不得编造账号定位、目标受众、产品名称、内容目标或用户偏好。
 
-### 2. Content Understanding
+### 2. 内容理解
 
-Create a content understanding card using `engine/content-understanding.md`.
+按照 `engine/content-understanding.md` 生成内容理解卡。
 
-The card must include:
+内容理解卡必须包含：
 
-- Content track.
-- Content type.
-- Core value.
-- Core emotion.
-- Save-worthy value.
-- User benefit.
-- Confidence.
-- Missing information, if any.
+- 内容赛道。
+- 内容类型。
+- 核心价值。
+- 核心情绪。
+- 收藏价值。
+- 用户收益。
+- 置信度。
+- 缺失信息。
 
-### 3. Content Confidence Gate
+内容类型必须映射到受支持类型，例如“保姆级教程”应归类为“教程”，不能随意新增分类。
 
-If content understanding confidence is below 80:
+### 3. 内容置信度闸门
 
-- Stop.
-- Do not generate titles, body copy, or tags.
-- Ask up to three focused questions that would raise confidence.
+如果内容理解置信度低于 80：
 
-### 4. Creator Persona
+- 停止。
+- 不生成标题、视频描述文案或标签。
+- 最多提出 3 个能提高理解置信度的问题。
 
-Build or update the creator persona using `personas/creator-profile.md`.
+### 4. 首次用户数据采集
 
-If required persona information is missing, use the example-based survey in `surveys/preference-survey.md`.
+如果这是首次使用，或当前对话中没有明确的创作者画像，必须先声明需要采集非敏感创作者信息：
 
-Title and body preferences must be collected through examples or choices, not abstract questions.
+> 为了让标题、描述文案和标签贴合你的账号风格，我需要先确认几个非敏感信息：账号赛道、粉丝阶段、标题偏好、描述文案偏好、风险偏好和本次增长目标。
 
-### 5. Persona Completeness Gate
+然后使用 `surveys/preference-survey.md` 进行采集。
 
-If creator persona completeness is below 80:
+不得从记忆、过往文章、公众号风格或其他外部线索直接推断并跳过采集，除非用户明确要求使用某个已有风格作为依据。
 
-- Stop.
-- Do not generate final output.
-- Ask the minimum number of example-based questions needed to complete the persona.
+不得采集敏感信息，包括密码、API Key、私钥、账号凭证、手机号、身份证号等。
 
-### 6. Generate Candidates
+### 5. 创作者画像完整度闸门
 
-Generate three style groups: A, B, and C.
+按照 `personas/creator-profile.md` 计算画像完整度。
 
-Use:
+如果画像完整度低于 80：
+
+- 停止。
+- 不生成最终结果。
+- 继续用示例选择题采集缺失画像。
+
+不得说“首次使用但 60% 已足够驱动生成”。低于 80 就必须停止生成。
+
+### 6. 生成候选
+
+生成 3 个风格方向：A、B、C。
+
+使用：
 
 - `rules/title-rules.md`
 - `rules/body-rules.md`
 - `rules/tag-rules.md`
 - `templates/generation-templates.md`
 
-Each group should represent a clear style direction while still matching the user's content and persona.
+注意：这里的“描述文案”是小红书发布视频前填写的视频描述文字，不是长篇图文正文。
 
-### 7. Quality Check
+描述文案要求：
 
-Score the result using `engine/quality-check.md`.
+- 默认不超过 50 个中文字符。
+- 平台上限按 1000 字处理。
+- 除非用户明确要求长文案，否则不要生成长段正文、教程步骤或完整文章。
 
-If total score is below 85:
+### 7. 质量检测
 
-- Revise once.
-- Score again.
-- If the score is still below 85, stop and ask the user for the missing information or preference needed to improve quality.
+按照 `engine/quality-check.md` 使用 100 分制评分。
 
-Never continue regeneration indefinitely.
+如果总分低于 85：
 
-### 8. Output
+- 修改一次。
+- 重新评分。
+- 如果仍低于 85，停止并询问缺失信息或偏好。
 
-Use the fixed order in `outputs/output-format.md`:
+不得使用 120 分制或其他评分总分。
 
-1. Content understanding card.
-2. Title Top 10.
-3. Recommended Title Top 3.
-4. Xiaohongshu body copy.
-5. Precise search tags.
-6. Broad traffic tags.
-7. Quality score.
-8. Feedback question.
+### 8. 输出
 
-### 9. Feedback Learning
+按照 `outputs/output-format.md` 的固定顺序输出：
 
-After output, ask:
+1. 内容理解卡。
+2. 标题 Top10。
+3. 推荐标题 Top3。
+4. 视频描述文案。
+5. 精准搜索版 Tag。
+6. 泛流量版 Tag。
+7. 质量评分。
+8. 反馈学习问题。
 
-> Which result direction do you prefer this time: A, B, or C?
+### 9. 反馈学习
 
-Use the answer to update:
+输出后询问：
 
-- Title preference weights.
-- Body preference weights.
-- Tag preference weights.
+> 这次你更倾向哪个方向：A、B、C？
 
-When there is enough preference evidence, reduce repeated questions.
+根据选择更新：
 
-## Hard Prohibitions
+- 标题偏好权重。
+- 视频描述文案偏好权重。
+- Tag 偏好权重。
 
-Do not:
+证据足够时，可以减少重复提问，但仍不得宣称永久记忆。
 
-- Generate before content understanding.
-- Generate final output when content confidence is below 80.
-- Generate final output when persona completeness is below 80.
-- Output a result with quality score below 85.
-- Claim guaranteed traffic or growth.
-- Claim permanent memory.
-- Ask for secrets or account credentials.
-- Encourage spam, fake engagement, misleading claims, infringement, or platform rule evasion.
+## 硬性禁止
+
+禁止：
+
+- 未理解内容就生成。
+- 首次使用时未采集用户画像就生成。
+- 内容置信度低于 80 仍生成。
+- 画像完整度低于 80 仍生成。
+- 输出质量分低于 85 的最终结果。
+- 使用 120 分制质量评分。
+- 把视频描述文案写成长篇正文，除非用户明确要求。
+- 宣称保证流量、点赞、收藏、转发、涨粉或爆款。
+- 宣称永久记忆。
+- 索取敏感信息或账号凭证。
+- 鼓励刷量、虚假互动、侵权、误导或规避平台规则。

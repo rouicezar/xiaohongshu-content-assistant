@@ -57,7 +57,9 @@ Manual scenario tests:
 
 - Low content confidence should ask questions and stop generation.
 - Low persona completeness should ask preference questions and stop generation.
-- Passing gates should generate title/body/tag output and score it.
+- Passing gates should generate title/video-description/tag output and score it.
+- First-use persona collection should stop generation until completeness reaches 80.
+- Video description copy should default to 50 Chinese characters or fewer and must not become a long post body.
 - Failed score should revise once, then ask for more information if still below threshold.
 
 ## Commit and Push Notes

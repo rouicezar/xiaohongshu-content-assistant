@@ -7,7 +7,7 @@ Build a SkillHub-ready Skill package for Xiaohongshu content packaging.
 The Skill covers only Skill 1 from the PRD:
 
 - Xiaohongshu title generation.
-- Xiaohongshu body copy generation.
+- Xiaohongshu video description copy generation.
 - Xiaohongshu tag generation.
 
 The Skill does not cover image generation, cover design, publishing automation, account operation automation, scraping, engagement automation, or data collection beyond the user-provided content and explicit feedback.
@@ -36,7 +36,7 @@ The Skill must produce, only after passing gate checks:
 - A content understanding card.
 - Title Top 10.
 - Recommended Title Top 3.
-- Xiaohongshu body copy.
+- Xiaohongshu video description copy.
 - Precise search tags.
 - Broad traffic tags.
 
@@ -78,7 +78,7 @@ Supported content types:
 - Opinion content.
 - Resource recommendation.
 
-If content understanding confidence is below 80, the Skill must not generate titles, body copy, or tags. It must ask clarifying questions.
+If content understanding confidence is below 80, the Skill must not generate titles, video description copy, or tags. It must ask clarifying questions.
 
 ## User Persona Requirements
 
@@ -89,7 +89,7 @@ The persona must cover:
 - Track.
 - Follower stage.
 - Title preference.
-- Body preference.
+- Video description preference.
 - Risk preference.
 - Growth goal.
 
@@ -113,7 +113,9 @@ Growth goals:
 - Shares.
 - Follower growth.
 
-Title and body preferences must be collected through examples or choices, not by asking the user to describe abstract preferences.
+On first use, the Skill must explicitly ask to collect non-sensitive creator profile data before generation. It must not infer enough persona data from memory, previous writing, or external style references unless the user explicitly asks to use that source.
+
+Title and video description preferences must be collected through examples or choices, not by asking the user to describe abstract preferences.
 
 If persona completeness is below 80, the Skill must not generate final content. It must continue persona collection.
 
@@ -143,17 +145,18 @@ Titles must not:
 - Be clickbait.
 - Make false promises.
 - Use irrelevant exaggeration.
-- Conflict with body copy.
+- Conflict with video description copy.
 
-Body copy must:
+Video description copy means the short text entered before publishing a Xiaohongshu video.
 
-- Be scene-based.
-- Be easy to read.
-- Be easy to save.
-- Use short paragraphs and short sentences.
-- Support sharing, tutorial, review, and opinion styles.
+Video description copy must:
 
-Body copy must avoid obvious AI discourse markers such as:
+- Default to 50 Chinese characters or fewer.
+- Stay within the 1000-character platform limit.
+- State the video hook, core value, or viewer benefit.
+- Avoid becoming a full post body, tutorial steps, or long article unless the user explicitly requests a long version.
+
+Video description copy must avoid obvious AI discourse markers such as:
 
 - First.
 - Second.
@@ -177,7 +180,7 @@ Weights:
 
 - Content consistency: 20%.
 - Title quality: 25%.
-- Body quality: 20%.
+- Video description quality: 20%.
 - Tag quality: 10%.
 - User persona match: 15%.
 - Platform fit: 10%.
@@ -197,7 +200,7 @@ After output, the Skill must ask which result group the user prefers:
 The Skill must use the answer to update:
 
 - Title preference weight.
-- Body preference weight.
+- Video description preference weight.
 - Tag preference weight.
 
 The Skill must reduce repetitive questions over repeated use when enough preference evidence is available.

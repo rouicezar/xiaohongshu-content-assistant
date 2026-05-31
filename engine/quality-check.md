@@ -1,16 +1,18 @@
-# Quality Check Engine
+# 质量检测引擎
 
-## Purpose
+## 目标
 
-Score every generated result before output. Low-quality output must not be shown as a final answer.
+所有生成结果都必须在输出前评分。低质量结果不得作为最终结果交付。
 
-## Score Schema
+## 评分结构
+
+使用 100 分制，不得使用 120 分制或其他总分。
 
 ```yaml
 quality_score:
   content_consistency: 0-20
   title_quality: 0-25
-  body_quality: 0-20
+  video_description_quality: 0-20
   tag_quality: 0-10
   persona_match: 0-15
   platform_fit: 0-10
@@ -19,56 +21,56 @@ quality_score:
   reason: string
 ```
 
-## Scoring Rules
+## 评分规则
 
-Content consistency, 20 points:
+内容一致性，20 分：
 
-- Matches the source content.
-- Does not invent facts.
-- Keeps title, body, and tags aligned.
+- 与原始内容一致。
+- 不编造事实。
+- 标题、视频描述文案和标签相互一致。
 
-Title quality, 25 points:
+标题质量，25 分：
 
-- Each title is no longer than 20 Chinese characters.
-- Best candidates are 12-18 Chinese characters.
-- Uses a supported title structure.
-- Avoids clickbait and false promises.
+- 每个标题不超过 20 个中文字符。
+- 优先 12-18 个中文字符。
+- 使用受支持的标题结构。
+- 避免标题党和虚假承诺。
 
-Body quality, 20 points:
+视频描述质量，20 分：
 
-- Scene-based.
-- Easy to read.
-- Easy to save.
-- Uses short paragraphs and short sentences.
-- Avoids obvious AI discourse markers.
+- 是视频发布前的短描述，不是长正文。
+- 默认不超过 50 个中文字符。
+- 硬上限 1000 字。
+- 说明视频核心看点或用户收益。
+- 不输出完整教程步骤，除非用户明确要求。
 
-Tag quality, 10 points:
+Tag 质量，10 分：
 
-- Uses 5-8 tags.
-- Covers domain, scene, audience, and product when applicable.
-- Avoids duplicates, irrelevant tags, and popular tag stuffing.
+- 每组 5-8 个标签。
+- 覆盖领域、场景、人群、产品。
+- 不重复、不堆砌、不无关。
 
-Persona match, 15 points:
+用户画像匹配，15 分：
 
-- Matches the creator's track, risk preference, title preference, body preference, and growth goal.
-- Preserves user style before traffic tactics.
+- 匹配创作者赛道、风险偏好、标题偏好、视频描述偏好和增长目标。
+- 用户风格优先于流量套路。
 
-Platform fit, 10 points:
+平台适配，10 分：
 
-- Fits Xiaohongshu expression habits.
-- Avoids exaggerated guarantees.
-- Avoids unsafe, infringing, or misleading language.
+- 符合小红书表达习惯。
+- 不夸大承诺。
+- 不包含违规、侵权或误导性表达。
 
-## Decision Rules
+## 决策规则
 
-If `total >= 85`, output is allowed.
+如果 `total >= 85`，允许输出。
 
-If `total < 85`, revise once and score again.
+如果 `total < 85`，只修改一次并重新评分。
 
-If the revised result is still below 85:
+如果修改后仍低于 85：
 
-- Do not output it as final.
-- Ask for missing context or preference.
-- Explain the specific quality blocker briefly.
+- 不作为最终结果输出。
+- 说明质量阻塞点。
+- 询问用户缺失信息或偏好。
 
-Never regenerate indefinitely.
+不得无限重试。

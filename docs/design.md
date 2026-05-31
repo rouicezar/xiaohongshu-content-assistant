@@ -108,7 +108,7 @@ creator_profile:
       audience: integer
     evidence:
       - string
-  body_preference:
+  video_description_preference:
     weights:
       sharing: integer
       tutorial: integer
@@ -130,11 +130,11 @@ Completeness is calculated as the average availability of required fields:
 - Track: 15.
 - Follower stage: 15.
 - Title preference: 20.
-- Body preference: 20.
+- Video description preference: 20.
 - Risk preference: 15.
 - Growth goal: 15.
 
-If `completeness < 80`, generation stops and the Skill asks example-based preference questions.
+If `completeness < 80`, generation stops and the Skill asks example-based preference questions. On first use, this collection step is mandatory and cannot be skipped through inferred memory.
 
 ## Candidate Generation
 
@@ -144,7 +144,7 @@ Each group contains:
 
 - A set of title candidates.
 - A recommended title subset.
-- Body copy.
+- Video description copy.
 - Precise search tags.
 - Broad traffic tags.
 
@@ -158,7 +158,7 @@ Quality scoring uses the PRD weights:
 quality_score:
   content_consistency: 0-20
   title_quality: 0-25
-  body_quality: 0-20
+  video_description_quality: 0-20
   tag_quality: 0-10
   persona_match: 0-15
   platform_fit: 0-10
@@ -174,7 +174,7 @@ Output order is fixed:
 1. Content understanding card.
 2. Title Top 10.
 3. Recommended Title Top 3.
-4. Body copy.
+4. Video description copy.
 5. Precise search tags.
 6. Broad traffic tags.
 7. Quality score.
@@ -190,6 +190,7 @@ The Skill avoids risky behavior by design:
 - It does not run platform automation.
 - It does not claim guaranteed traffic outcomes.
 - It does not claim permanent memory.
+- It treats video description copy as a short publishing description, defaulting to 50 Chinese characters or fewer with a 1000-character platform limit.
 - It asks users to review generated content before publishing.
 - It limits itself to user-provided content and explicit user feedback.
 

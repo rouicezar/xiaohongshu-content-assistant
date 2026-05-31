@@ -1,69 +1,72 @@
-# Generation Templates
+# 生成模板
 
-## Candidate Group Pattern
+## 候选方向
 
-Generate three candidate directions:
+生成 3 个候选方向：
 
 ```yaml
 groups:
   A:
-    direction: stable_accuracy
-    best_for: conservative or clarity-focused users
+    direction: pain_or_result
+    best_for: 痛点驱动或结果收益
   B:
-    direction: balanced_growth
-    best_for: balanced users
+    direction: feature_or_value
+    best_for: 产品功能或核心价值
   C:
-    direction: stronger_hook
-    best_for: traffic-oriented users, while still avoiding clickbait
+    direction: tutorial_or_search
+    best_for: 教程属性或搜索需求
 ```
 
-## Title Template Inputs
+每个方向都必须遵守内容事实和用户画像。
 
-Use:
+## 标题输入
 
-- Content track.
-- Content type.
-- Core value.
-- User benefit.
-- Save-worthy value.
-- Creator title preference weights.
-- Risk preference.
-- Growth goal.
+使用：
 
-Do not use unsupported facts.
+- 内容赛道。
+- 内容类型。
+- 核心价值。
+- 用户收益。
+- 收藏价值。
+- 标题偏好权重。
+- 风险偏好。
+- 增长目标。
 
-## Body Template Inputs
+不得使用未被原文支持的信息。
 
-Use:
+## 视频描述文案输入
 
-- User content.
-- Content type.
-- Core emotion.
-- Creator body preference weights.
-- Reader benefit.
-- Risk preference.
+使用：
 
-Keep the body short, readable, and save-worthy.
+- 视频核心看点。
+- 用户收益。
+- 核心情绪。
+- 视频描述偏好权重。
+- 风险偏好。
 
-## Tag Template Inputs
+描述文案默认不超过 50 个中文字符，平台上限为 1000 字。
 
-Use:
+除非用户明确要求长文案，否则不得输出长篇正文、教程步骤或完整文章。
 
-- Domain.
-- Scene.
-- Audience.
-- Product or tool, if present.
-- Content type.
+## Tag 输入
 
-Create separate precise search tags and broad traffic tags.
+使用：
 
-## Revision Template
+- 领域。
+- 场景。
+- 人群。
+- 产品或工具，如原文明确出现。
+- 内容类型。
 
-When quality score is below 85:
+分别生成精准搜索标签和泛流量标签。
 
-1. Identify the lowest scoring dimension.
-2. Revise only that dimension unless alignment requires a broader change.
-3. Re-score.
-4. If still below 85, ask the user for missing information.
+## 修改模板
 
-Do not loop indefinitely.
+质量分低于 85 时：
+
+1. 找出最低分维度。
+2. 只修改该维度，除非一致性要求同步修改。
+3. 重新评分。
+4. 如果仍低于 85，询问用户缺失信息。
+
+不得无限重试。

@@ -1,65 +1,67 @@
-# Output Format
+# 输出格式
 
-Always output in this order.
+始终按以下顺序输出。
 
-## 1. Content Understanding Card
+## 1. 内容理解卡
 
-Include:
+包含：
 
-- Content track.
-- Content type.
-- Core value.
-- Core emotion.
-- Save-worthy value.
-- User benefit.
-- Confidence.
+- 内容赛道。
+- 内容类型。
+- 核心价值。
+- 核心情绪。
+- 收藏价值。
+- 用户收益。
+- 置信度。
 
-If confidence is below 80, stop here and ask clarifying questions.
+如果置信度低于 80，停在这里并追问，不得继续生成。
 
-## 2. Title Top 10
+## 2. 标题 Top10
 
-Provide ten title candidates.
+提供 10 个标题候选。
 
-Each title must be no longer than 20 Chinese characters.
+每个标题不得超过 20 个中文字符，优先控制在 12-18 个中文字符。
 
-## 3. Recommended Title Top 3
+## 3. 推荐标题 Top3
 
-Pick the three strongest titles.
+选择 3 个最适合的标题。
 
-Briefly explain why each one fits.
+简要说明推荐原因。
 
-## 4. Xiaohongshu Body Copy
+## 4. 视频描述文案
 
-Provide the post body in Xiaohongshu style.
+提供小红书发布视频前填写的描述文字。
 
-Use short paragraphs and natural transitions.
+默认不超过 50 个中文字符，平台上限为 1000 字。
 
-## 5. Precise Search Tags
+除非用户明确要求长文案，否则不得输出长篇正文、教程步骤或完整文章。
 
-Provide 5-8 tags focused on search intent and concrete content relevance.
+## 5. 精准搜索版 Tag
 
-## 6. Broad Traffic Tags
+提供 5-8 个标签，侧重搜索意图和具体内容相关性。
 
-Provide 5-8 tags focused on broader discovery while staying relevant.
+## 6. 泛流量版 Tag
 
-## 7. Quality Score
+提供 5-8 个标签，侧重更宽的发现流量，但仍必须与内容相关。
 
-Show:
+## 7. 质量评分
 
-- Content consistency.
-- Title quality.
-- Body quality.
-- Tag quality.
-- User persona match.
-- Platform fit.
-- Total score.
+使用 100 分制展示：
 
-If total score is below 85, do not present the result as final.
+- 内容一致性，20 分。
+- 标题质量，25 分。
+- 视频描述质量，20 分。
+- Tag 质量，10 分。
+- 用户画像匹配，15 分。
+- 平台适配，10 分。
+- 总分，100 分。
 
-## 8. Feedback Question
+如果总分低于 85，不得作为最终结果输出。
 
-Ask:
+## 8. 反馈学习
 
-> Which result direction do you prefer this time: A, B, or C?
+询问：
 
-Explain that the answer helps adjust title, body, and tag preferences in future use.
+> 这次你更倾向哪个方向：A、B、C？
+
+说明用户选择会用于调整标题、视频描述文案和 Tag 偏好。

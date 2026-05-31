@@ -49,7 +49,7 @@ Do not use:
 - Clickbait.
 - False promises.
 - Irrelevant exaggeration.
-- Titles that conflict with the body.
+- Titles that conflict with the video description copy.
 - Guaranteed traffic or follower claims.
 - Claims that the source content cannot support.
 

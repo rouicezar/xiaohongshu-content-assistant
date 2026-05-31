@@ -1,68 +1,86 @@
-# Preference Survey
+# 偏好采集
 
-## Purpose
+## 目标
 
-Collect creator preferences without asking abstract questions that users cannot answer reliably.
+首次使用或画像不足时，必须先采集非敏感创作者信息。
 
-Use example-based choices.
+不得从记忆、历史文章、公众号风格或外部线索直接推断并跳过采集，除非用户明确要求使用某个已有风格。
 
-## First-Use Questions
+采集前先说明：
 
-Ask only what is needed to reach persona completeness 80.
+> 为了让标题、描述文案和标签贴合你的账号风格，我需要先确认几个非敏感信息：账号赛道、粉丝阶段、标题偏好、描述文案偏好、风险偏好和本次增长目标。
 
-Track:
+## 采集边界
 
-- Which track best matches your account: AI tools, AI programming, workplace productivity, knowledge sharing, photography and design, digital technology, outfit, beauty, parenting, travel, food, or other?
+只采集与内容包装有关的非敏感信息。
 
-Follower stage:
+禁止采集：
 
-- Which stage is closest: 0-1000, 1000-10000, 10000-100000, or 100000+?
+- 密码。
+- API Key。
+- 私钥。
+- 账号凭证。
+- 手机号。
+- 身份证号。
+- 其他与内容包装无关的敏感信息。
 
-Risk preference:
+## 首次使用问题
 
-- Choose a title direction:
-  - A. Stable and accurate.
-  - B. Balanced hook and accuracy.
-  - C. Stronger curiosity and traffic orientation.
+只问达到画像完整度 80 所必需的问题。
 
-Growth goal:
+账号赛道：
 
-- Which goal matters most for this post: likes, saves, shares, or follower growth?
+- 你的账号更接近哪个赛道：AI工具、AI编程、职场办公、知识分享、摄影设计、数码科技、穿搭、美妆、母婴、旅行、美食，还是其他？
 
-## Title Preference Examples
+粉丝阶段：
 
-Ask the user to choose one:
+- 当前粉丝阶段更接近：0-1000、1000-1万、1万-10万、10万+？
 
-- A. Result-oriented: `3步搭好AI工作流`
-- B. Pain-point: `别再手动整理资料了`
-- C. Contrast: `用了才懂差距在哪`
+风险偏好：
 
-Map:
+- 你更想要哪种标题方向？
+  - A. 稳妥准确。
+  - B. 有钩子但不过度。
+  - C. 更强好奇心和流量感。
 
-- A increases result and save weights.
-- B increases pain-point weights.
-- C increases contrast and cognitive weights.
+增长目标：
 
-## Body Preference Examples
+- 这条内容最看重：点赞、收藏、转发，还是涨粉？
 
-Ask the user to choose one:
+## 标题偏好示例
 
-- A. Sharing style: personal, natural, experience-based.
-- B. Tutorial style: steps, checklist, practical workflow.
-- C. Review style: use case, strengths, limits, recommendation.
+让用户选择一种：
 
-Map:
+- A. 结果型：`3步搭好AI工作流`
+- B. 痛点型：`别再手动整理资料了`
+- C. 反差型：`用了才懂差距在哪`
 
-- A increases sharing weight.
-- B increases tutorial weight.
-- C increases review weight.
+映射：
 
-## Feedback Question
+- A 增加结果型和收藏型权重。
+- B 增加痛点型权重。
+- C 增加反差型和认知型权重。
 
-After output, ask:
+## 视频描述偏好示例
 
-> Which result direction do you prefer this time: A, B, or C?
+让用户选择一种：
 
-Update title, body, and tag preference weights according to the chosen direction and the explanation attached to each candidate group.
+- A. 直接说明收益：`这套方法帮我把多工具协同跑顺了。`
+- B. 先点痛点：`工具越来越贵，关键是别让上下文断掉。`
+- C. 强调教程属性：`从安装到调用，一条视频讲清楚。`
 
-If the user gives free-form feedback, extract preference evidence and update weights conservatively.
+映射：
+
+- A 增加结果收益型描述权重。
+- B 增加痛点共鸣型描述权重。
+- C 增加教程指引型描述权重。
+
+## 反馈问题
+
+输出后询问：
+
+> 这次你更倾向哪个方向：A、B、C？
+
+根据选择更新标题、视频描述文案和 Tag 偏好权重。
+
+如果用户给出自由反馈，保守提取偏好证据，不要过度推断。

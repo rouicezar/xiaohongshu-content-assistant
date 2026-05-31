@@ -8,11 +8,12 @@ This Skill is a content packaging assistant for user-provided content. It does n
 
 When introducing the Skill, make these points clear when relevant:
 
-- It generates titles, body copy, and tags.
+- It generates titles, video description copy, and tags.
 - It does not create images or publish posts.
 - Generated content should be reviewed by the user.
 - It does not guarantee traffic, likes, saves, shares, or follower growth.
 - It improves style matching from explicit feedback and available context, but must not claim permanent memory.
+- On first use, it must collect non-sensitive creator profile data before generation.
 
 ## Prohibited Requests
 
