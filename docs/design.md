@@ -160,7 +160,7 @@ Each group contains:
 - Precise search tags.
 - Broad traffic tags.
 
-The final user-facing output can present the consolidated Top 10 and Top 3 while still asking the user to choose between A/B/C style directions for learning.
+The final user-facing output may ask the user to choose between A/B/C only if the Skill generated real A/B/C candidate groups. If output contains only a consolidated Top 10 and Top 3, it must not ask for A/B/C preference.
 
 ## Quality Scoring
 
@@ -202,7 +202,7 @@ The Skill avoids risky behavior by design:
 - It does not run platform automation.
 - It does not claim guaranteed traffic outcomes.
 - It does not claim permanent memory.
-- It treats video description copy as a short publishing description, defaulting to 50 Chinese characters or fewer with a 1000-character platform limit.
+- It treats video description copy as a short publishing description, defaulting to 50-100 Chinese characters with a 1000-character platform limit.
 - It asks users to review generated content before publishing.
 - It limits itself to user-provided content and explicit user feedback.
 

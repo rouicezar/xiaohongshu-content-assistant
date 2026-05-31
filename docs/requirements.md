@@ -163,7 +163,7 @@ Video description copy means the short text entered before publishing a Xiaohong
 
 Video description copy must:
 
-- Default to 50 Chinese characters or fewer.
+- Default to 50-100 Chinese characters.
 - Stay within the 1000-character platform limit.
 - State the video hook, core value, or viewer benefit.
 - Avoid becoming a full post body, tutorial steps, or long article unless the user explicitly requests a long version.
@@ -178,11 +178,10 @@ Video description copy must avoid obvious AI discourse markers such as:
 
 Tags must:
 
-- Use a four-layer structure: domain, scene, audience, product.
 - Include 5-8 tags.
-- Avoid duplicates.
-- Avoid irrelevant tags.
-- Avoid stuffing popular tags.
+- Be based on product/tool entities, specific scenarios, user problems, tutorial intent, and search keywords from the user's oral script.
+- Avoid generic low-intent tags such as broad productivity, learning, self-improvement, or platform-operation tags unless the oral script is actually about those topics.
+- Prioritize Xiaohongshu search traffic over decorative popularity.
 
 ## Quality Requirements
 
@@ -241,6 +240,7 @@ The package is acceptable when:
 - The Skill has hard gates for content confidence below 80 and persona completeness below 80.
 - The output format follows the PRD order.
 - The quality scoring threshold is 85.
-- The feedback learning flow asks for A/B/C preference and updates weights.
+- The feedback learning flow asks for A/B/C preference and updates weights only when real A/B/C candidate groups exist.
+- A/B/C feedback is allowed only when real A/B/C candidate groups were generated.
 - SkillHub disclosures are present.
 - Local validation confirms required files and required gate rules.

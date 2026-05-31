@@ -50,7 +50,7 @@ Testing is file and rule validation for V1:
 - Persona completeness gate uses 80.
 - Quality threshold uses 85.
 - Output order matches the PRD.
-- Feedback learning asks for A/B/C preference.
+- Feedback learning asks for A/B/C preference only when real A/B/C candidate groups exist.
 - Compliance language avoids permanent memory and guaranteed outcomes.
 
 Manual scenario tests:
@@ -62,7 +62,9 @@ Manual scenario tests:
 - Persona collection should ask one numeric-choice question per turn and save each answer before continuing.
 - Missing persona data should block all generation output.
 - Mandatory profile gate should be duplicated in files commonly read by partial Skill loaders.
-- Video description copy should default to 50 Chinese characters or fewer and must not become a long post body.
+- Video description copy should default to 50-100 Chinese characters and must not become a long post body.
+- Tag output should be validated against oral-script search keywords, not generic traffic words.
+- A/B/C feedback should be blocked unless real A/B/C candidate groups exist.
 - Failed score should revise once, then ask for more information if still below threshold.
 
 ## Commit and Push Notes
